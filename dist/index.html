@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172a43"><meta name="description" content="Keira's Stars Studio 星辰工作室：探索客製化貼紙與婚禮拍貼機，透過 LINE 聯絡 Keira。">
+<title>Keira's Stars Studio｜星辰工作室</title><link rel="icon" href="data:,">
+<link rel="preload" href="assets/moon-room.png" as="image"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="menu.css">
+</head>
+<body>
+<main id="room" tabindex="0" aria-label="中秋像素和室。拖曳可移動畫面，點湖面產生漣漪，點貓咪擺動尾巴，點月亮讓月光閃耀。鍵盤左右鍵移動，空白鍵暫停。">
+<img id="still" src="assets/moon-room.png" alt="粉紅和服女孩與兩隻胖貓，在和室窗邊看著明亮滿月。矮桌上有蛋黃酥與冰抹茶拿鐵。">
+<canvas id="scene" aria-hidden="true"></canvas><canvas id="sparkles" aria-hidden="true"></canvas>
+</main>
+<aside class="quest-menu" id="quest-menu" aria-label="Keira's Stars Studio｜星辰工作室">
+<button class="menu-trigger pixel-panel" id="menu-trigger" aria-expanded="true" aria-controls="quest-panel">
+ <span class="trigger-mark" aria-hidden="true">✦</span><span><small>Keira's Stars Studio</small><strong>星辰工作室</strong></span><span class="trigger-count" aria-hidden="true">03</span><span class="trigger-chevron" aria-hidden="true">⌄</span>
+</button>
+<section class="quest-panel pixel-panel" id="quest-panel" aria-labelledby="quest-title">
+ <header class="quest-heading"><div><span class="eyebrow">今晚，想去哪裡？</span><h1 id="quest-title">選擇你的下一站</h1></div><span class="menu-star" aria-hidden="true">✧</span></header>
+ <nav class="destinations" aria-label="網站連結">
+  <a class="quest-card selected" data-destination="stickers" data-ready="true" href="https://4tobooth.web.app/sticker/" target="_blank" rel="noopener noreferrer" aria-describedby="desc-stickers">
+   <span class="item-art sticker-art" aria-hidden="true"></span>
+   <span class="item-copy"><span class="item-number">01 / STICKER STUDIO</span><strong>貼紙貓貓<span class="item-subtitle">｜客製化貼紙</span></strong><span class="item-state">前往探索 ↗</span></span><span class="select-arrow" aria-hidden="true">▸</span>
+  </a>
+  <a class="quest-card" data-destination="wedding" data-ready="true" href="https://4tobooth.web.app/?event=OQfzo9EavRdW5oqZvghQ" target="_blank" rel="noopener noreferrer" aria-describedby="desc-wedding">
+   <span class="item-art wedding-art" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 9h6l3-4h6l3 4h6v18H4zM12 13h8v8h-8zM23 12h2"/></svg></span>
+   <span class="item-copy"><span class="item-number">02 / WEDDING MEMORIES</span><strong>婚禮拍貼機</strong><span class="item-state">前往探索 ↗</span></span><span class="select-arrow" aria-hidden="true">▸</span>
+  </a>
+  <a class="quest-card" data-destination="line" data-ready="true" href="https://line.me/R/ti/p/@083wgoaz" target="_blank" rel="noopener noreferrer" aria-describedby="desc-line">
+   <span class="item-art line-art" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 5h24v17H14l-7 6v-6H4zM9 11h14M9 16h10"/></svg></span>
+   <span class="item-copy"><span class="item-number">03 / LET’S CHAT</span><strong>我的 LINE@<span class="item-subtitle">@083wgoaz</span></strong><span class="item-state">加入 LINE 好友 ↗</span></span><span class="select-arrow" aria-hidden="true">▸</span>
+  </a>
+ </nav>
+ <div class="npc-dialogue"><span class="npc-avatar" aria-hidden="true"></span><div><span class="npc-name">窗邊的貓貓</span><p id="npc-line">把喜歡的，變成一張小小的收藏。</p></div><span class="dialogue-next" aria-hidden="true">▾</span></div>
+ <footer class="quest-footer"><span><span class="key-hint">↑ ↓</span> 選擇</span><span><span class="key-hint">ENTER</span> 前往</span><span class="touch-guide">輕點卡片，前往下一站</span><span class="footer-stars" aria-hidden="true">✦ · ✦</span></footer>
+ <span id="desc-stickers" class="sr-only">把喜歡的，變成一張小小的收藏。</span><span id="desc-wedding" class="sr-only">把今天的幸福，拍成永遠。</span><span id="desc-line" class="sr-only">想聊聊你的點子？來 LINE 找我吧。</span>
+</section>
+</aside>
+<p class="menu-toast pixel-panel" id="menu-toast" role="status" hidden></p>
+<div class="hint" id="hint"><span class="desktop-hint">拖曳漫遊・輕點湖面、月亮與貓咪</span><span class="mobile-hint">左右滑動看風景・輕點探索</span></div>
+<div class="controls" role="group" aria-label="畫面控制">
+<button id="home" title="回到窗邊" aria-label="回到窗邊"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6M9 12h6M12 9v6"/></svg></button>
+<button id="pause" title="暫停動畫" aria-label="暫停動畫" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="pause-icon" d="M8 5v14M16 5v14"/></svg></button>
+</div>
+<p id="status" class="sr-only" aria-live="polite"></p>
+<script src="scene.js" defer></script><script src="menu.js" defer></script>
+</body></html>
